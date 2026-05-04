@@ -178,6 +178,8 @@
     .equipment-note-label { display: inline-flex; margin-right: 6px; color: #92400e; font-weight: 1000; }
     .skill-note { margin-top: 7px; padding: 7px 9px; border-radius: 8px; background: #fff7cc; border: 1px solid #f4d36b; color: #334155; font-size: 12px; font-weight: 800; white-space: pre-wrap; overflow-wrap: anywhere; }
     .skill-note-label { display: inline-flex; margin-right: 6px; color: #92400e; font-weight: 1000; }
+    .memo-box { background: #f8fafc; border-color: var(--line); }
+    .memo-box .memo-chip { background: #fff7cc; border-color: #f4d36b; }
     .equip-table { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
     .equip-card { display: grid; align-content: start; gap: 4px; min-height: 132px; padding: 8px; border-radius: 8px; background: #ffffff; border: 1px solid #e2e8f0; font-size: 11px; }
     .equip-char { display: inline-flex; width: fit-content; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; background: #dbeafe; border: 1px solid #93c5fd; color: #1e3a8a; font-weight: 1000; margin-bottom: 4px; }
@@ -643,7 +645,7 @@
           <div class="detail-area">
             ${detailsBox("装備", equipmentTemplate(entry), mobile)}
             ${detailsBox("スキル順・陣形", skillFormationTemplate(entry), mobile)}
-            ${detailsBox("メモ", `<div class="memo-chip">${escapeHtml(entry.memo || "未入力")}</div>`, mobile)}
+            ${detailsBox("メモ", `<div class="memo-chip">${escapeHtml(entry.memo || "未入力")}</div>`, mobile, "memo-box")}
           </div>
         `;
         q("#cards").appendChild(card);
@@ -673,9 +675,10 @@
       }).join("")}</div></div>`;
     }
 
-    function detailsBox(title, html, collapsed) {
-      if (collapsed) return `<details class="detail-box"><summary>${title}</summary><div class="detail-list">${html}</div></details>`;
-      return `<section class="detail-box"><h3>${title}</h3><div class="detail-list">${html}</div></section>`;
+    function detailsBox(title, html, collapsed, extraClass = "") {
+      const classes = `detail-box${extraClass ? ` ${extraClass}` : ""}`;
+      if (collapsed) return `<details class="${classes}"><summary>${title}</summary><div class="detail-list">${html}</div></details>`;
+      return `<section class="${classes}"><h3>${title}</h3><div class="detail-list">${html}</div></section>`;
     }
 
     function equipmentTemplate(entry) {
